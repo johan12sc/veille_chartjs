@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Veille Technique : Chart.js et Plotly.js</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        header {
+            background-color: #1e1e2f;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        header h1 { margin: 0; }
+        header p { margin: 0.5rem 0 0; color: #aab; }
+
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        section { margin-bottom: 3rem; }
+
+        h2 {
+            border-left: 5px solid #007bff;
+            padding-left: 10px;
+            color: brown;
+        }
+
+        p { text-align: justify; }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.9rem;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Veille Technique : Analyse et visualisation de données avec Chart.js et Plotly.js</h1>
+    <p>Étude comparative et applications dans le développement web moderne</p>
+</header>
+
+<main>
+
+    <section>
+        <h2>1. Définition et objectifs</h2>
+        <p>
+            Chart.js est une bibliothèque JavaScript open-source qui utilise l'élément HTML5 <code>&lt;canvas&gt;</code>
+            pour générer des graphiques simples et performants : barres, lignes, camemberts, radars, etc.
+            Sa philosophie est la légèreté — environ 60 Ko — et une prise en main rapide.
+        </p>
+        <p>
+            Plotly.js est une bibliothèque plus avancée, construite sur D3.js et stack.gl.
+            Elle supporte plus de 40 types de graphiques, dont les visualisations 3D, les cartes géographiques,
+            les diagrammes statistiques et les tracés d'équations. Elle s'adresse à des usages scientifiques
+            et analytiques plus complexes.
+        </p>
+    </section>
+
+    <section>
+        <h2>2. Architecture et fonctionnement interne</h2>
+        <p>
+            Chart.js génère ses rendus via le contexte 2D du canvas HTML5. Chaque graphique est une instance
+            JavaScript à laquelle on passe des données et une configuration. Tout est traité côté client,
+            sans dépendance externe.
+        </p>
+        <p>
+            Plotly adopte une approche hybride : SVG pour les graphiques 2D via D3.js, et WebGL via stack.gl
+            pour les visualisations 3D ou les grands ensembles de données. Cela lui permet de rester fluide
+            sur des milliers de points là où Canvas 2D montrerait ses limites.
+        </p>
+    </section>
+
+    <section>
+        <h2>3. Interactivité et expérience utilisateur</h2>
+        <p>
+            Chart.js propose des animations à l'entrée des données, des tooltips personnalisables et une
+            gestion des événements de survol. L'utilisateur ne lit plus un graphique statique : il interagit avec lui.
+        </p>
+        <p>
+            Plotly va plus loin avec des comportements natifs : zoom, pan, sélection, toggle de légendes.
+            Un analyste peut modifier dynamiquement un histogramme via un menu déroulant, sans logique
+            d'animation supplémentaire. Cela permet à des utilisateurs non-techniques d'explorer
+            eux-mêmes les données.
+        </p>
+    </section>
+
+    <section>
+        <h2>4. Rôle dans le développement d'applications</h2>
+        <p>
+            Ces bibliothèques s'intègrent dans les frameworks modernes via des wrappers officiels
+            (react-chartjs-2, react-plotly.js), ce qui simplifie la synchronisation entre l'état
+            de l'application et le rendu graphique.
+        </p>
+        <p>
+            Côté serveur, Plotly est disponible en Python (via Dash) pour générer des visualisations
+            exportables en HTML ou JSON. Pour les applications de monitoring temps réel — serveurs, IoT,
+            flux financiers — les deux bibliothèques supportent la mise à jour dynamique via WebSockets,
+            sans rechargement de page.
+        </p>
+    </section>
+
+    <section>
+        <h2>5. En tant que développeur, comment cela m'aide-t-il ?</h2>
+        <p>
+            Le premier avantage est le gain de temps : là où il faudrait des dizaines de lignes de JavaScript
+            pur, Chart.js ou Plotly produisent un graphique complet en quelques lignes de configuration déclarative.
+        </p>
+        <p>
+            Avec Plotly, toute l'apparence du graphique est décrite via un objet JSON. On peut modifier
+            couleurs, axes, annotations dynamiquement sans reconstruire l'instance — idéal pour les interfaces
+            où l'utilisateur pilote lui-même l'affichage.
+        </p>
+        <p>
+            En termes de délais de livraison, ces outils permettent de remplacer des mois de développement
+            custom par quelques jours d'intégration. Pour une équipe agile, c'est un levier direct sur le
+            time-to-market — surtout quand la valeur réside dans la donnée affichée, pas dans le moteur graphique.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    Veille technique — Chart.js et Plotly.js
+</footer>
+
+</body>
+</html>
